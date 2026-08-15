@@ -1,7 +1,14 @@
 pub mod account;
+pub mod selector;
+pub mod encoder;
 
 pub use account::Account;
-pub mod selector;
+pub use selector::calculate_selector;
+pub use encoder::{encode_uint256, encode_address, encode_bool, encode_bytes32, encode_static}; 
+
+
+
+
 
 #[cfg(test)]
 mod tests {
