@@ -1,6 +1,7 @@
 pub mod account;
 
 pub use account::Account;
+pub mod selector;
 
 #[cfg(test)]
 mod tests {
