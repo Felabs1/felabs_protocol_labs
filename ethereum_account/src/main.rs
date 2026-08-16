@@ -2,12 +2,15 @@ pub mod account;
 pub mod encoder;
 pub mod selector;
 pub mod decoder;
+pub mod opcodes;
 
 
 pub use account::Account;
 pub use encoder::{encode_address, encode_bool, encode_bytes32, encode_static, encode_uint256};
 pub use selector::calculate_selector;
 pub use decoder::{decode_uint256, decode_address, decode_bool, decode_bytes32, decode_string, decode_bytes};
+pub use opcodes::{Opcode, build_opcode_table, lookup_opcode, lookup_by_name}; // Add this line
+
 
 
 #[cfg(test)]
