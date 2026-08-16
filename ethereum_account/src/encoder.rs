@@ -1,4 +1,4 @@
-use alloy_primitives::{Address, U256, B256};
+use alloy_primitives::{Address, B256, U256};
 
 /// Encodes a uint256 value into a 32-byte ABI word (left-padded)
 pub fn encode_uint256(value: U256) -> [u8; 32] {
@@ -26,7 +26,6 @@ pub fn encode_bool(value: bool) -> [u8; 32] {
     encoded
 }
 
-
 /// Encodes a bytes32 value into a 32-byte ABI word (right-padded)
 /// bytes32 is already 32 bytes, so no padding needed
 pub fn encode_bytes32(value: B256) -> [u8; 32] {
@@ -42,7 +41,6 @@ pub fn encode_static(words: &[[u8; 32]]) -> Vec<u8> {
     }
     result
 }
-
 
 #[cfg(test)]
 mod tests {
@@ -68,35 +66,58 @@ mod tests {
         assert_eq!(&encoded[12..32], addr.as_slice());
     }
 
-
     #[test]
     fn test_encode_bool() {
         let true_encoded = encode_bool(true);
         let false_encoded = encode_bool(false);
-        
+
         assert_eq!(true_encoded[31], 1);
         assert_eq!(false_encoded[31], 0);
         // All other bytes should be zero
         assert_eq!(true_encoded[0], 0);
     }
 
-
     #[test]
     fn test_encode_multiple() {
         let value = U256::from(1);
         let addr = Address::from_str("0x0000000000000000000000000000000000000001").unwrap();
         let flag = true;
-        
+
         let words = vec![
             encode_uint256(value),
             encode_address(addr),
             encode_bool(flag),
         ];
-        
+
         let encoded = encode_static(&words);
         // 3 words * 32 bytes = 96 bytes total
         assert_eq!(encoded.len(), 96);
     }
 
+    #[test]
+    fn test_matches_cast_output() {
+        use std::str::FromStr;
 
+        let value = U256::from(255);
+        let addr = Address::from_str("0x1234567890abcdef1234567890abcdef12345678").unwrap();
+        let flag = true;
+
+        let words = vec![
+            encode_uint256(value),
+            encode_address(addr),
+            encode_bool(flag),
+        ];
+
+        let encoded = encode_static(&words);
+
+        // Convert to hex string for comparison
+        let hex_string = encoded
+            .iter()
+            .map(|b| format!("{:02x}", b))
+            .collect::<String>();
+
+        let expected = "00000000000000000000000000000000000000000000000000000000000000ff0000000000000000000000001234567890abcdef1234567890abcdef123456780000000000000000000000000000000000000000000000000000000000000001";
+
+        assert_eq!(hex_string, expected);
+    }
 }

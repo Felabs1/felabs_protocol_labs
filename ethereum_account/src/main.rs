@@ -1,25 +1,24 @@
 pub mod account;
-pub mod selector;
 pub mod encoder;
+pub mod selector;
+pub mod decoder;
+
 
 pub use account::Account;
+pub use encoder::{encode_address, encode_bool, encode_bytes32, encode_static, encode_uint256};
 pub use selector::calculate_selector;
-pub use encoder::{encode_uint256, encode_address, encode_bool, encode_bytes32, encode_static}; 
-
-
-
+pub use decoder::{decode_uint256, decode_address, decode_bool, decode_bytes32, decode_string, decode_bytes};
 
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    use alloy_primitives::{U256, B256};
+    use alloy_primitives::{B256, U256};
 
     #[test]
     fn test_new_eoa() {
         let acc = Account::new_eoa();
-
 
         // verify that new account start with zero nonce and empty code storage
         assert_eq!(acc.nonce, U256::ZERO);

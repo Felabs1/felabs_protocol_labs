@@ -1,4 +1,4 @@
-use alloy_primitives::{U256, B256};
+use alloy_primitives::{B256, U256};
 
 /// representing the state of the ethereum account or contract
 
@@ -13,7 +13,7 @@ pub struct Account {
     pub storage_root: B256,
 
     /// hash of the account code (EOAs) have none
-    pub code_hash: B256
+    pub code_hash: B256,
 }
 
 impl Account {
